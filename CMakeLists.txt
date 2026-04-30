@@ -9,6 +9,8 @@ find_package(glfw3 REQUIRED)
 add_executable(h
     src/main.c
     src/main.h
+    src/shader.c
+    src/shader.h
     external/glad/src/glad.c
 )
 

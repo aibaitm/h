@@ -1,31 +1,26 @@
 #ifndef MAIN_H
 #define MAIN_H
 
-#include <stdio.h>
-#include <stdlib.h>
-#include <stdbool.h>
-
-// GLAD 必须在 GLFW 之前包含
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
-
-// 引入 cglm - 高性能 OpenGL 数学库
 #include <cglm/cglm.h>
+#include "shader.h"
 
-// 窗口初始尺寸
-#define WINDOW_WIDTH 800
+// 窗口尺寸
+#define WINDOW_WIDTH 600
 #define WINDOW_HEIGHT 600
-#define WINDOW_TITLE "OpenGL + GLFW + GLAD 测试窗口"
 
-// 函数声明
-bool init_glfw(void);
-GLFWwindow *create_window(int width, int height, const char *title);
-bool init_glad(void);
-void framebuffer_size_callback(GLFWwindow *window, int width, int height);
-void process_input(GLFWwindow *window);
-void cleanup(void);
+// 顶点数据 - 正方形（两个三角形组成）
+static float vertices[] = {
+    // 第一个三角形
+    -0.5f, -0.5f, 0.0f, // 左下角
+    0.5f, -0.5f, 0.0f,  // 右下角
+    0.5f, 0.5f, 0.0f,   // 右上角
 
-// 全局变量（在 main.c 中定义）
-extern GLFWwindow *g_window;
+    // 第二个三角形
+    -0.5f, -0.5f, 0.0f, // 左下角
+    0.5f, 0.5f, 0.0f,   // 右上角
+    -0.5f, 0.5f, 0.0f   // 左上角
+};
 
-#endif
+#endif // MAIN_H
