@@ -1,9 +1,11 @@
+#define _POSIX_C_SOURCE 199309L
 #include "main.h"
 #include <stdio.h>
 #include <libgen.h>
 #include <linux/limits.h>
 #include <unistd.h>
 #include <time.h>
+#include <string.h>
 
 // 全局变量：当前窗口尺寸
 static int g_window_width = WINDOW_WIDTH;
